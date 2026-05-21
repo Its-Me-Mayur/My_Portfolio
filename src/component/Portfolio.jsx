@@ -430,8 +430,41 @@ export default function Portfolio() {
     heroGrid: {
       display: "grid",
       gridTemplateColumns: "1fr auto",
-      gap: "2rem",
+      gap: "3rem",
       alignItems: "center",
+    },
+    heroRight: {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "2rem",
+    },
+    photoWrapper: {
+      position: "relative",
+      width: 200,
+      height: 200,
+      flexShrink: 0,
+    },
+    photoRing: {
+      position: "absolute",
+      inset: -4,
+      borderRadius: "50%",
+      background: `conic-gradient(${ACCENT}, #A78BFA, #34D399, ${ACCENT})`,
+      animation: "spin 6s linear infinite",
+    },
+    photoInner: {
+      position: "absolute",
+      inset: 3,
+      borderRadius: "50%",
+      background: "#080B10",
+      overflow: "hidden",
+    },
+    photo: {
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      borderRadius: "50%",
+      display: "block",
     },
     heroStats: {
       display: "flex",
@@ -793,6 +826,7 @@ export default function Portfolio() {
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
         @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.9)} }
         @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         ::-webkit-scrollbar { width: 5px; }
@@ -808,6 +842,9 @@ export default function Portfolio() {
           .edu-card { grid-template-columns: auto 1fr !important; }
           .edu-meta { display: none; }
           .exp-header { flex-direction: column !important; }
+        }
+        @media (max-width: 768px) {
+          .hero-stats { display: flex !important; flex-direction: row !important; justify-content: center; }
         }
       `}</style>
 
@@ -892,18 +929,28 @@ export default function Portfolio() {
               </a>
             </div>
           </div>
-          <div className="hero-stats" style={S.heroStats}>
-            {[
-              { num: "2+", label: "Projects Built" },
-              { num: "7.78", label: "CGPA" },
-              { num: "3", label: "Tech Stacks" },
-              { num: "1", label: "Internship" },
-            ].map(({ num, label }) => (
-              <div key={label} style={S.statItem}>
-                <div style={S.statNum}>{num}</div>
-                <div style={S.statLabel}>{label}</div>
+          <div className="hero-stats" style={S.heroRight}>
+            {/* Photo */}
+            <div style={S.photoWrapper}>
+              <div style={S.photoRing} />
+              <div style={S.photoInner}>
+                <img src="/mayur.jpg" alt="Mayur Lomate" style={S.photo} />
               </div>
-            ))}
+            </div>
+            {/* Stats */}
+            <div style={S.heroStats}>
+              {[
+                { num: "2+", label: "Projects Built" },
+                { num: "7.78", label: "CGPA" },
+                { num: "3", label: "Tech Stacks" },
+                { num: "1", label: "Internship" },
+              ].map(({ num, label }) => (
+                <div key={label} style={S.statItem}>
+                  <div style={S.statNum}>{num}</div>
+                  <div style={S.statLabel}>{label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
         {/* Scroll hint */}
